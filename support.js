@@ -125,6 +125,12 @@
       };
       Object.setPrototypeOf(DCLogic, React.Component);
       var Comp = new Function('DCLogic', 'React', code + '\n;return Component;')(DCLogic, React);
+      var q = new URLSearchParams(location.search), ov = {};
+      q.forEach(function (v, k) { ov[k] = v === '0' || v === 'false' ? false : v === '1' || v === 'true' ? true : v; });
+      if (Object.keys(ov).length) {
+        var Base = Comp;
+        Comp = class extends Base { constructor(p) { super(p); this.state = Object.assign({}, this.state || {}, ov); } };
+      }
       var old = document.querySelector('x-dc'); var mount = document.createElement('div'); mount.id = 'dc-root';
       if (old) old.parentNode.replaceChild(mount, old); else document.body.appendChild(mount);
       ReactDOM.createRoot(mount).render(React.createElement(Comp, defaults));
